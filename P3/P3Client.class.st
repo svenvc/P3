@@ -1162,7 +1162,7 @@ P3Client >> upgradeToSSL [
 	reply := connection next asCharacter.
 	reply = $S
 		ifTrue: [ 
-			connection := ZdcSecureSocketStream on: connection socket.
+			connection := P3SecureSocketStream on: connection socket.
 			connection connect ]
 		ifFalse: [ 
 			P3Error postgreSQLServerDidNotHonorSSLConnectionRequest signal ]
